@@ -1,0 +1,76 @@
+{
+  "name": "bricks-vs",
+  "displayName": "Bricks VS",
+  "description": "Classic Bricks Breaker game inside VS Code",
+  "version": "0.0.1",
+  "publisher": "retro-games",
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": ["bricks", "breakout", "arkanoid", "game", "retro", "vscode", "extension"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/houssem9017/sudoku-vs.git"
+  },
+  "engines": { "vscode": "^1.120.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "bricks-vs.newGame", "title": "Bricks: New Game", "icon": "$(add)" },
+      { "command": "bricks-vs.highScores", "title": "Bricks: High Scores" },
+      { "command": "bricks-vs.settings", "title": "Bricks: Settings" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "bricks-vs", "title": "Bricks VS", "icon": "$(symbol-number)" }
+      ]
+    },
+    "views": {
+      "bricks-vs": [
+        { "type": "webview", "id": "bricks-vs.gameView", "name": "Bricks" }
+      ]
+    },
+    "configuration": {
+      "title": "Bricks VS",
+      "properties": {
+        "bricks-vs.difficulty": {
+          "type": "string", "default": "normal",
+          "enum": ["easy", "normal", "hard"],
+          "description": "Game difficulty"
+        },
+        "bricks-vs.paddleWidth": {
+          "type": "string", "default": "normal",
+          "enum": ["wide", "normal", "narrow"],
+          "description": "Paddle width"
+        },
+        "bricks-vs.pauseOnBlur": {
+          "type": "boolean", "default": true,
+          "description": "Pause game when webview loses focus"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.120.0",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "esbuild": "^0.27.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
